@@ -115,7 +115,7 @@ const SECTIONS = [
     title: "5. Updates and Contact",
     paragraphs: [
       "We may revise this Cookie Policy if we introduce new site features or infrastructure providers. Any changes take effect when published on this page with an updated effective date.",
-      "Questions about cookies or our Privacy Policy can be directed to privacy@openloom.dev.",
+      "Questions about cookies or our Privacy Policy can be directed to shivangmdev@gmail.com.",
     ],
   },
 ] as const;

@@ -222,7 +222,7 @@ const SECTIONS: readonly PolicySection[] = [
       },
     ],
     after:
-      "To exercise any of these rights, email privacy@openloom.dev from the address associated with your waitlist registration so we can verify your request.",
+      "To exercise any of these rights, email shivangmdev@gmail.com from the address associated with your waitlist registration so we can verify your request.",
   },
   {
     id: "children",
@@ -242,7 +242,7 @@ const SECTIONS: readonly PolicySection[] = [
     id: "contact",
     title: "13. Contact Us",
     paragraphs: [
-      "If you have questions about this Privacy Policy, our data handling practices, or wish to submit a data access or deletion request, contact our privacy team at privacy@openloom.dev.",
+      "If you have questions about this Privacy Policy, our data handling practices, or wish to submit a data access or deletion request, contact our privacy team at shivangmdev@gmail.com.",
     ],
   },
 ];
@@ -411,14 +411,14 @@ export default function PrivacyPage() {
               </strong>{" "}
               Email{" "}
               <a
-                href="mailto:privacy@openloom.dev"
+                href="mailto:shivangmdev@gmail.com"
                 style={{
                   color: "var(--accent)",
                   textDecoration: "underline",
                   textUnderlineOffset: 3,
                 }}
               >
-                privacy@openloom.dev
+                shivangmdev@gmail.com
               </a>{" "}
               at any time to access, update, or erase your waitlist record.
             </li>
