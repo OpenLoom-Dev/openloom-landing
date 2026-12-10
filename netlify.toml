@@ -1,0 +1,5 @@
+[build]
+  # Run the project's pinned pnpm through npx so the build works even when
+  # pnpm is not preinstalled in the build image.
+  command = "npx -y pnpm@12.26.0 run build"
+  publish = ".next"

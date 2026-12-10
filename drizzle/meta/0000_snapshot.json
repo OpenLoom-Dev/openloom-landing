@@ -1,0 +1,418 @@
+{
+  "id": "5841273c-0125-4bc9-8428-fc8118eaa0a8",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.free_waitlist": {
+      "name": "free_waitlist",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "free_waitlist_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "public_id": {
+          "name": "public_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'web'"
+        },
+        "use_case": {
+          "name": "use_case",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bottleneck": {
+          "name": "bottleneck",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "frustration": {
+          "name": "frustration",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ask_answered_at": {
+          "name": "ask_answered_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "referrer": {
+          "name": "referrer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "utm_source": {
+          "name": "utm_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "utm_medium": {
+          "name": "utm_medium",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "utm_campaign": {
+          "name": "utm_campaign",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_free_waitlist_created_at": {
+          "name": "idx_free_waitlist_created_at",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "free_waitlist_public_id_unique": {
+          "name": "free_waitlist_public_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "public_id"
+          ]
+        },
+        "free_waitlist_email_unique": {
+          "name": "free_waitlist_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "free_waitlist_email_format_check": {
+          "name": "free_waitlist_email_format_check",
+          "value": "char_length(\"free_waitlist\".\"email\") <= 254 and \"free_waitlist\".\"email\" = lower(\"free_waitlist\".\"email\")"
+        },
+        "free_waitlist_use_case_check": {
+          "name": "free_waitlist_use_case_check",
+          "value": "\"free_waitlist\".\"use_case\" is null or \"free_waitlist\".\"use_case\" in ('saas', 'internal', 'api', 'agency')"
+        },
+        "free_waitlist_bottleneck_check": {
+          "name": "free_waitlist_bottleneck_check",
+          "value": "\"free_waitlist\".\"bottleneck\" is null or \"free_waitlist\".\"bottleneck\" in ('architecture', 'uiux', 'coding', 'security')"
+        },
+        "free_waitlist_frustration_len_check": {
+          "name": "free_waitlist_frustration_len_check",
+          "value": "\"free_waitlist\".\"frustration\" is null or char_length(\"free_waitlist\".\"frustration\") <= 300"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.paid_waitlist": {
+      "name": "paid_waitlist",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "paid_waitlist_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "public_id": {
+          "name": "public_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "seat_number": {
+          "name": "seat_number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'founding_card'"
+        },
+        "amount_cents": {
+          "name": "amount_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 500
+        },
+        "currency": {
+          "name": "currency",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'usd'"
+        },
+        "use_case": {
+          "name": "use_case",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bottleneck": {
+          "name": "bottleneck",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "frustration": {
+          "name": "frustration",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ask_answered_at": {
+          "name": "ask_answered_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "referrer": {
+          "name": "referrer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "utm_source": {
+          "name": "utm_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "utm_medium": {
+          "name": "utm_medium",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "utm_campaign": {
+          "name": "utm_campaign",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "payment_provider": {
+          "name": "payment_provider",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'revenuecat'"
+        },
+        "rc_app_user_id": {
+          "name": "rc_app_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rc_product_id": {
+          "name": "rc_product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rc_entitlement_id": {
+          "name": "rc_entitlement_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rc_store": {
+          "name": "rc_store",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "rc_sandbox": {
+          "name": "rc_sandbox",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "paid_at": {
+          "name": "paid_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_paid_waitlist_created_at": {
+          "name": "idx_paid_waitlist_created_at",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "paid_waitlist_public_id_unique": {
+          "name": "paid_waitlist_public_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "public_id"
+          ]
+        },
+        "paid_waitlist_seat_number_unique": {
+          "name": "paid_waitlist_seat_number_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "seat_number"
+          ]
+        },
+        "paid_waitlist_email_unique": {
+          "name": "paid_waitlist_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "paid_waitlist_seat_cap_check": {
+          "name": "paid_waitlist_seat_cap_check",
+          "value": "\"paid_waitlist\".\"seat_number\" >= 1 and \"paid_waitlist\".\"seat_number\" <= 100"
+        },
+        "paid_waitlist_email_format_check": {
+          "name": "paid_waitlist_email_format_check",
+          "value": "char_length(\"paid_waitlist\".\"email\") <= 254 and \"paid_waitlist\".\"email\" = lower(\"paid_waitlist\".\"email\")"
+        },
+        "paid_waitlist_amount_check": {
+          "name": "paid_waitlist_amount_check",
+          "value": "\"paid_waitlist\".\"amount_cents\" >= 0"
+        },
+        "paid_waitlist_use_case_check": {
+          "name": "paid_waitlist_use_case_check",
+          "value": "\"paid_waitlist\".\"use_case\" is null or \"paid_waitlist\".\"use_case\" in ('saas', 'internal', 'api', 'agency')"
+        },
+        "paid_waitlist_bottleneck_check": {
+          "name": "paid_waitlist_bottleneck_check",
+          "value": "\"paid_waitlist\".\"bottleneck\" is null or \"paid_waitlist\".\"bottleneck\" in ('architecture', 'uiux', 'coding', 'security')"
+        },
+        "paid_waitlist_frustration_len_check": {
+          "name": "paid_waitlist_frustration_len_check",
+          "value": "\"paid_waitlist\".\"frustration\" is null or char_length(\"paid_waitlist\".\"frustration\") <= 300"
+        }
+      },
+      "isRLSEnabled": true
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

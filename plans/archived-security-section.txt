@@ -1,0 +1,268 @@
+Archived from openloom-landing/app/components/AnimatedSections.tsx (and page.tsx reference) for future use.
+Dependencies: AnimatePresence/motion/useReducedMotion from "motion/react", EASE_OUT, and mono from AnimatedSections.tsx, plus CSS classes .ol-security-inner, .ol-relay-grid, .ol-connector-line, .ol-security-notes in globals.css.
+
+--- page.tsx usage ---
+import { SecuritySection } from "./components/AnimatedSections";
+Nav link: <a href="#security">Security</a>
+Render: <SecuritySection />
+
+--- AnimatedSections.tsx code ---
+function OutboundConnector({ direction }: { direction: "right" | "left" }) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 6,
+        ...mono,
+        fontSize: 11,
+        color: "var(--text-secondary)",
+      }}
+    >
+      <span>outbound WSS</span>
+      <svg
+        width="88"
+        height="10"
+        viewBox="0 0 88 10"
+        fill="none"
+        aria-hidden="true"
+        className="ol-connector-line"
+      >
+        <line
+          x1="4"
+          y1="5"
+          x2="84"
+          y2="5"
+          stroke="var(--border-connector)"
+          strokeWidth="1"
+          strokeDasharray="3 4"
+        />
+        {!prefersReduced && (
+          <motion.line
+            x1="4"
+            y1="5"
+            x2="84"
+            y2="5"
+            stroke="var(--accent)"
+            strokeWidth="1.5"
+            strokeDasharray="10 70"
+            initial={{ strokeDashoffset: direction === "right" ? 80 : 0 }}
+            animate={{ strokeDashoffset: direction === "right" ? 0 : 80 }}
+            transition={{
+              duration: 1.8,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          />
+        )}
+        {direction === "right" ? (
+          <path
+            d="M79 2l4 3-4 3"
+            stroke="var(--accent)"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : (
+          <path
+            d="M9 2 5 5l4 3"
+            stroke="var(--accent)"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        )}
+      </svg>
+    </div>
+  );
+}
+
+export function SecuritySection() {
+  return (
+    <section
+      id="security"
+      style={{
+        borderTop: "1px solid var(--border-subtle)",
+        background: "var(--bg-subtle)",
+      }}
+    >
+      <div className="ol-security-inner">
+        <motion.h2
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, ease: EASE_OUT }}
+          style={{
+            margin: "0 0 12px",
+            fontSize: 36,
+            letterSpacing: "-0.02em",
+            fontWeight: 700,
+          }}
+        >
+          Trust by architecture. Inspect every line touching disk.
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.45, delay: 0.05, ease: EASE_OUT }}
+          style={{
+            margin: "0 0 32px",
+            fontSize: 16,
+            lineHeight: 1.55,
+            color: "var(--text-secondary)",
+            maxWidth: 620,
+          }}
+        >
+          The local worker is thin, open-core TypeScript/Bun—every line is
+          auditable. It connects outbound-only to Web Studio over encrypted TLS
+          WebSockets (Supabase Realtime) with zero open local ports.
+        </motion.p>
+
+        <div className="ol-relay-grid">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, delay: 0, ease: EASE_OUT }}
+            style={{
+              border: "1px solid var(--border-subtle)",
+              background: "var(--bg-surface)",
+              borderRadius: 12,
+              padding: 20,
+            }}
+          >
+            <div
+              style={{
+                ...mono,
+                fontSize: 12,
+                color: "var(--text-secondary)",
+              }}
+            >
+              BROWSER
+            </div>
+            <div style={{ fontWeight: 600, marginTop: 6 }}>Web studio</div>
+            <div
+              style={{
+                fontSize: 13,
+                color: "var(--text-secondary)",
+                marginTop: 4,
+              }}
+            >
+              app.openloom.dev
+            </div>
+          </motion.div>
+
+          <OutboundConnector direction="right" />
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: EASE_OUT }}
+            style={{
+              border: "1px solid var(--accent)",
+              background: "var(--bg-surface)",
+              boxShadow: "var(--card-shadow)",
+              borderRadius: 12,
+              padding: 20,
+            }}
+          >
+            <div style={{ ...mono, fontSize: 12, color: "var(--accent)" }}>
+              RELAY
+            </div>
+            <div style={{ fontWeight: 600, marginTop: 6 }}>Private channel</div>
+            <div
+              style={{
+                fontSize: 13,
+                color: "var(--text-secondary)",
+                marginTop: 4,
+                ...mono,
+              }}
+            >
+              bridge:{"{userId}"}:{"{workspaceId}"}
+            </div>
+          </motion.div>
+
+          <OutboundConnector direction="left" />
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, delay: 0.15, ease: EASE_OUT }}
+            style={{
+              border: "1px solid var(--border-subtle)",
+              background: "var(--bg-surface)",
+              borderRadius: 12,
+              padding: 20,
+            }}
+          >
+            <div
+              style={{
+                ...mono,
+                fontSize: 12,
+                color: "var(--text-secondary)",
+              }}
+            >
+              YOUR MACHINE
+            </div>
+            <div style={{ fontWeight: 600, marginTop: 6 }}>Local CLI</div>
+            <div
+              style={{
+                fontSize: 13,
+                color: "var(--text-secondary)",
+                marginTop: 4,
+              }}
+            >
+              0 ports open
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div
+          className="ol-security-notes"
+          initial={{ opacity: 0, y: 6 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.4, delay: 0.2, ease: EASE_OUT }}
+        >
+          <div>
+            <span
+              style={{ ...mono, fontSize: 12, color: "var(--text-primary)" }}
+            >
+              OAuth PKCE + OS Keychain
+            </span>
+            <br />
+            Short-lived, scoped tokens live natively in your OS Keychain (chmod
+            0600 fallback)—never in URLs or plain text.
+          </div>
+          <div>
+            <span
+              style={{ ...mono, fontSize: 12, color: "var(--text-primary)" }}
+            >
+              Open-core TypeScript/Bun
+            </span>
+            <br />
+            Audit every line of openloom-cli touching your filesystem; bring
+            your own keys with zero token markup.
+          </div>
+          <div>
+            <span
+              style={{ ...mono, fontSize: 12, color: "var(--text-primary)" }}
+            >
+              Terminal [y/N] + SKILL.md lock
+            </span>
+            <br />
+            Protected writes (package.json, lockfiles, .git, scripts), commands,
+            and local skills stay gated until you approve.
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
